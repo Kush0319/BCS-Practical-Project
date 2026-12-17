@@ -1,0 +1,115 @@
+================================================================================
+EXECUTIVE SUMMARY
+Project: Unlocking Revenue — Identifying Bottlenecks in Regional Sales Pipeline
+Dataset: RegionalSales2025.csv (5,000 Retail Transactions | FY 2025)
+Prepared by: Business Analyst
+Date: December 2026
+================================================================================
+
+1. BUSINESS OBJECTIVE
+--------------------------------------------------------------------------------
+This analysis evaluates 5,000 retail sales transactions across four regions
+(East, West, North, South) to diagnose revenue leakage, identify operational
+and sales-agent bottlenecks, pinpoint high-return customer behavior, and
+highlight high-value growth opportunities using SQL analysis and an interactive
+Power BI dashboard.
+
+
+2. EXECUTIVE KPI SNAPSHOT
+--------------------------------------------------------------------------------
+- Total Completed Sales      : ₹9,68,775.00
+- Total Lost Revenue         : ₹3,04,860.00 (Cancelled + Returned Orders)
+- Total Cancelled Orders     : 631 orders (12.6% of total volume)
+- Total Returned Orders      : 506 orders (10.1% of total volume)
+- Average Order Value (AOV)  : ₹250.78
+- Top Revenue Category       : Home & Kitchen (29.3% of completed sales)
+- Most Returned Product      : Smart Watch (78 returns)
+- High-Return Customers (3+) : 42 customer accounts flagged (₹40,850.00 value)
+
+
+3. KEY FINDINGS & ROOT-CAUSE BOTTLENECKS
+--------------------------------------------------------------------------------
+A. Regional Underperformance (Where is revenue leaking?)
+   - The South region is the weakest performer, generating the lowest completed
+     revenue (₹173,665.00) while accounting for the highest combined
+     cancellation and return rate (38.1% vs. 18.4%–19.1% in West, East, and
+     North) and ₹101,875.00 in lost revenue.
+   - This concentration suggests systemic regional issues—likely fulfillment
+     delays, last-mile carrier failures, or stock-outs—rather than isolated
+     customer preferences.
+
+B. Sales Agent Cancellation Variance
+   - Performance diverges sharply by representative. While the Top 5 agents
+     (led by Aarav Patel at ₹99,750.00 and Vikram Desai at ₹96,505.00) drove
+     47.9% of total completed revenue, all three agents in the South region
+     recorded elevated cancellation rates: Divya Menon (21.6%), Arjun Reddy
+     (21.4%), and Kabir Das (19.8%).
+   - High agent-level cancellations typically indicate gaps in order
+     qualification, follow-up speed, or inaccurate delivery-time promises.
+
+C. Product & Category Loss Hotspots
+   - The top 3 region-product pairs driving lost revenue are:
+       1. East - Smart Watch   : ₹24,300.00 lost (51 affected orders)
+       2. North - Smart Watch  : ₹19,500.00 lost (45 affected orders)
+       3. South - Air Fryer    : ₹16,640.00 lost (41 affected orders)
+   - Smart Watch experienced disproportionate returns overall (78 returns),
+     pointing to potential product quality defects, sizing/compatibility issues,
+     or misleading listing descriptions.
+
+D. Customer Dissatisfaction & Repeat Returns
+   - SQL Query 7 identified 42 customers with 3 or more returned orders in 2025,
+     representing ₹40,850.00 in reversed revenue (led by CUST-452, CUST-482, and
+     CUST-225 with 5 returns each).
+   - Return volume is heavily concentrated in the South region (179 returns vs.
+     117 in North, 106 in West, and 104 in East), requiring both a targeted
+     product audit and a review of repeat-returner policy controls.
+
+E. Category Contribution & AOV Opportunities
+   - Home & Kitchen leads grand total sales at 29.3% (₹284,195.00), while
+     Electronics delivers the highest Average Order Value (₹286.42).
+   - Clothing trails in total revenue contribution (21.2%, ₹205,170.00) and
+     represents a clear opportunity for cross-selling, bundling, and seasonal
+     promotions during slower months identified in the monthly trend line.
+
+
+4. PRIORITIZED RECOMMENDATIONS & ACTION PLAN
+--------------------------------------------------------------------------------
+1) Audit South Region Fulfillment (Immediate | 0–30 Days)
+   - Review delivery lead times, inventory accuracy, and shipping partners in
+     the South region to cut regional cancellation rates below 12%.
+
+2) Targeted Sales Agent Coaching (Short-Term | 30 Days)
+   - Pair South region agents with ~20%+ cancellation rates (Divya Menon,
+     Arjun Reddy, Kabir Das) with top performers (Aarav Patel, Vikram Desai) to
+     standardize pre-order confirmation and follow-up scripts.
+
+3) Quality & Listing Review for Top Returned SKUs (Short-Term | 30–45 Days)
+   - Inspect defect rates, packaging, and product descriptions for Smart Watch
+     (and Air Fryer in the South) to reduce preventable returns.
+
+4) Repeat-Returner Review Workflow (Medium-Term | 45–60 Days)
+   - Implement an automated flag for accounts reaching 3+ returns per quarter
+     (such as the 42 flagged accounts) to offer proactive customer support or
+     review return-policy abuse.
+
+5) Optimize Category Mix & Seasonal Promos (Ongoing | Q1–Q2)
+   - Bundle high-AOV items from Electronics (₹286.42 AOV) and Home & Kitchen
+     with underperforming SKUs from Clothing (₹213.50 AOV) during lower-volume
+     months to stabilize monthly revenue.
+
+
+5. PROJECTED BUSINESS IMPACT
+--------------------------------------------------------------------------------
+Reducing cancellation and return rates in the South region by just 5% (~₹13,777
+in gross value) and bringing Smart Watch returns in line with catalog averages
+could recover approximately ₹15,000–₹30,000 in annual completed revenue without
+increasing marketing or customer acquisition spend.
+
+
+6. DELIVERABLES INCLUDED
+--------------------------------------------------------------------------------
+- SalesBottleneck.sql       : Database schema & 7 analytical SQL queries
+- BottleneckDashboard.pbix  : Interactive dashboard (KPIs, Heatmap, Trends)
+- RegionalSales2025.csv     : Source dataset (5,000 transaction records)
+- ExecutiveSummary.txt      : Key insights, root causes & action plan
+================================================================================
